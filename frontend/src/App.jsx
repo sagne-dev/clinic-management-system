@@ -7,10 +7,12 @@ import PatientDetails from './pages/PatientDetails'
 import EditPatient from './pages/EditPatient'
 import Doctors from './pages/Doctors'
 import Appointments from './pages/Appointments'
+import Login from './pages/Login'
 
 function App() {
   return (
     <Routes>
+      <Route path="/login" element={<Login />} />
       <Route path="/" element={<Layout />}>
         <Route index element={<Dashboard />} />
         <Route path="patients" element={<Patients />} />
