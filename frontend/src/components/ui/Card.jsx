@@ -1,8 +1,14 @@
+import './Card.css'
 
-function Card({ children }) {
+function Card({ children, icon: Icon, accent = 'primary', className = '' }) {
   return (
-    <div style={{ background: '#fff', borderRadius: '8px', padding: '16px', boxShadow: '0 1px 3px rgba(0,0,0,0.1)' }}>
-      {children}
+    <div className={`card ${className}`}>
+      {Icon && (
+        <div className={`card-icon card-icon-${accent}`}>
+          <Icon size={22} />
+        </div>
+      )}
+      <div className="card-body">{children}</div>
     </div>
   )
 }
