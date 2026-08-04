@@ -1,7 +1,9 @@
-
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { mockPatients } from '../data/mockData'
+import Table from '../components/ui/Table'
+import Button from '../components/ui/Button'
+import Input from '../components/ui/Input'
 
 function Patients() {
   // TODO: replace mockPatients with a fetch() to GET /api/patients later
@@ -18,49 +20,37 @@ function Patients() {
       <h1>Patients</h1>
 
       <div style={{ display: 'flex', justifyContent: 'space-between', margin: '16px 0' }}>
-        <input
+        <Input
           type="text"
           placeholder="Search by name or phone..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
         />
         <Link to="/patients/add">
-          <button>+ Add Patient</button>
+          <Button>+ Add Patient</Button>
         </Link>
       </div>
 
-      <table border="1" cellPadding="8" style={{ width: '100%', borderCollapse: 'collapse' }}>
-        <thead>
+      <Table headers={['Name', 'Age', 'Gender', 'Phone', 'Blood Type', 'Actions']}>
+        {filteredPatients.length === 0 ? (
           <tr>
-            <th>Name</th>
-            <th>Age</th>
-            <th>Gender</th>
-            <th>Phone</th>
-            <th>Blood Type</th>
-            <th>Actions</th>
+            <td colSpan="6" style={{ padding: '10px' }}>No patients found.</td>
           </tr>
-        </thead>
-        <tbody>
-          {filteredPatients.length === 0 ? (
-            <tr>
-              <td colSpan="6">No patients found.</td>
+        ) : (
+          filteredPatients.map((p) => (
+            <tr key={p.id}>
+              <td style={{ padding: '10px' }}>{p.fullName}</td>
+              <td style={{ padding: '10px' }}>{p.age}</td>
+              <td style={{ padding: '10px' }}>{p.gender}</td>
+              <td style={{ padding: '10px' }}>{p.phone}</td>
+              <td style={{ padding: '10px' }}>{p.bloodType}</td>
+              <td style={{ padding: '10px' }}>
+                <Link to={`/patients/${p.id}`}>View</Link>
+              </td>
             </tr>
-          ) : (
-            filteredPatients.map((p) => (
-              <tr key={p.id}>
-                <td>{p.fullName}</td>
-                <td>{p.age}</td>
-                <td>{p.gender}</td>
-                <td>{p.phone}</td>
-                <td>{p.bloodType}</td>
-                <td>
-                  <Link to={`/patients/${p.id}`}>View</Link>
-                </td>
-              </tr>
-            ))
-          )}
-        </tbody>
-      </table>
+          ))
+        )}
+      </Table>
     </div>
   )
 }

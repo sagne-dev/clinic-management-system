@@ -1,5 +1,5 @@
-
 import { mockPatients, mockAppointments } from '../data/mockData'
+import Card from '../components/ui/Card'
 
 function Dashboard() {
   // TODO: replace mockPatients/mockAppointments with a fetch() to the Express API later
@@ -10,14 +10,14 @@ function Dashboard() {
       <h1>Dashboard</h1>
 
       <div style={{ display: 'flex', gap: '16px', margin: '16px 0' }}>
-        <div style={{ padding: '16px', background: '#fff', borderRadius: '8px', flex: 1 }}>
+        <Card>
           <h3>Total Patients</h3>
           <p>{mockPatients.length}</p>
-        </div>
-        <div style={{ padding: '16px', background: '#fff', borderRadius: '8px', flex: 1 }}>
+        </Card>
+        <Card>
           <h3>Total Appointments</h3>
           <p>{mockAppointments.length}</p>
-        </div>
+        </Card>
       </div>
 
       <h2>Recent Patients</h2>
