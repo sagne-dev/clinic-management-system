@@ -13,3 +13,21 @@ body {
 #root {
   min-height: 100vh;
 }
+
+@media (max-width: 768px) {
+  .app-layout {
+    flex-direction: column !important;
+  }
+  .app-sidebar {
+    width: 100% !important;
+  }
+  table {
+    font-size: 14px;
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  form {
+    max-width: 100% !important;
+  }
+}
