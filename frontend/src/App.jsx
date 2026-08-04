@@ -5,6 +5,8 @@ import Patients from './pages/Patients'
 import AddPatient from './pages/AddPatient'
 import PatientDetails from './pages/PatientDetails'
 import EditPatient from './pages/EditPatient'
+import Doctors from './pages/Doctors'
+import Appointments from './pages/Appointments'
 
 function App() {
   return (
@@ -17,6 +19,8 @@ function App() {
         <Route path="patients/add" element={<AddPatient />} />
         <Route path="patients/:id" element={<PatientDetails />} />
         <Route path="patients/:id/edit" element={<EditPatient />} />
+        <Route path="doctors" element={<Doctors />} />
+        <Route path="appointments" element={<Appointments />} />
       </Route>
     </Routes>
   )
