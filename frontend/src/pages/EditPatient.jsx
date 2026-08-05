@@ -1,32 +1,31 @@
-
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
-import { mockPatients } from '../data/mockData'
+import { getPatientById, updatePatient } from '../api/patients'
 
 function EditPatient() {
   const { id } = useParams()
   const navigate = useNavigate()
-  const existing = mockPatients.find((p) => p.id === Number(id))
+  const [formData, setFormData] = useState(null)
+  const [error, setError] = useState(null)
 
-  const [formData, setFormData] = useState({
-    fullName: existing?.fullName || '',
-    age: existing?.age || '',
-    gender: existing?.gender || 'Male',
-    phone: existing?.phone || '',
-    bloodType: existing?.bloodType || '',
-  })
+  useEffect(() => {
+    getPatientById(id).then(setFormData).catch((err) => setError(err.message))
+  }, [id])
 
   const handleChange = (e) => setFormData({ ...formData, [e.target.name]: e.target.value })
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
-    // TODO: replace with PUT/PATCH request to /api/patients/:id
-    console.log('Updated patient:', formData)
-    alert('Patient updated (mock only)')
-    navigate(`/patients/${id}`)
+    try {
+      await updatePatient(id, formData)
+      navigate(`/patients/${id}`)
+    } catch (err) {
+      setError(err.message)
+    }
   }
 
-  if (!existing) return <p>Patient not found.</p>
+  if (error) return <p>Error: {error}</p>
+  if (!formData) return <p>Loading...</p>
 
   return (
     <div>
@@ -39,7 +38,7 @@ function EditPatient() {
           <option>Female</option>
         </select>
         <input name="phone" value={formData.phone} onChange={handleChange} required />
-        <input name="bloodType" value={formData.bloodType} onChange={handleChange} />
+        <input name="bloodType" value={formData.bloodType || ''} onChange={handleChange} />
         <button type="submit">Update Patient</button>
       </form>
     </div>

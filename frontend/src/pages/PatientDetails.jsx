@@ -1,12 +1,22 @@
-
+import { useState, useEffect } from 'react'
 import { useParams, Link } from 'react-router-dom'
-import { mockPatients } from '../data/mockData'
+import { getPatientById } from '../api/patients'
 
 function PatientDetails() {
   const { id } = useParams()
-  // TODO: replace with GET /api/patients/:id
-  const patient = mockPatients.find((p) => p.id === Number(id))
+  const [patient, setPatient] = useState(null)
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState(null)
 
+  useEffect(() => {
+    getPatientById(id)
+      .then(setPatient)
+      .catch((err) => setError(err.message))
+      .finally(() => setLoading(false))
+  }, [id])
+
+  if (loading) return <p>Loading...</p>
+  if (error) return <p>Error: {error}</p>
   if (!patient) return <p>Patient not found.</p>
 
   return (
@@ -16,9 +26,9 @@ function PatientDetails() {
       <p><strong>Gender:</strong> {patient.gender}</p>
       <p><strong>Phone:</strong> {patient.phone}</p>
       <p><strong>Blood Type:</strong> {patient.bloodType}</p>
-      <Link to={`/patients/${patient.id}/edit`}>
-        <button>Edit</button>
-      </Link>
+      <p><strong>Address:</strong> {patient.address}</p>
+      <p><strong>Medical Notes:</strong> {patient.medicalNotes}</p>
+      <Link to={`/patients/${patient._id}/edit`}><button>Edit</button></Link>
       <Link to="/patients"><button>Back</button></Link>
     </div>
   )
