@@ -25,8 +25,8 @@ function PatientDetails() {
       <p><strong>Age:</strong> {patient.age}</p>
       <p><strong>Gender:</strong> {patient.gender}</p>
       <p><strong>Phone:</strong> {patient.phone}</p>
-      <p><strong>Blood Type:</strong> {patient.bloodType}</p>
       <p><strong>Address:</strong> {patient.address}</p>
+      <p><strong>Blood Type:</strong> {patient.bloodType}</p>
       <p><strong>Medical Notes:</strong> {patient.medicalNotes}</p>
       <Link to={`/patients/${patient._id}/edit`}><button>Edit</button></Link>
       <Link to="/patients"><button>Back</button></Link>

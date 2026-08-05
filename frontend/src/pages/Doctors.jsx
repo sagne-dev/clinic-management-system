@@ -1,36 +1,61 @@
-
-import { useState } from 'react'
-import { mockDoctors } from '../data/mockData'
+import { useState, useEffect } from 'react'
+import { getDoctors, createDoctor, updateDoctor, deleteDoctor } from '../api/doctors'
 
 function Doctors() {
-  // TODO: replace with GET/POST/PUT/DELETE to /api/doctors
-  const [doctors, setDoctors] = useState(mockDoctors)
+  const [doctors, setDoctors] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState(null)
   const [formData, setFormData] = useState({ fullName: '', specialty: '', phone: '' })
   const [editingId, setEditingId] = useState(null)
 
+  const loadDoctors = () => {
+    setLoading(true)
+    getDoctors()
+      .then(setDoctors)
+      .catch((err) => setError(err.message))
+      .finally(() => setLoading(false))
+  }
+
+  useEffect(() => { loadDoctors() }, [])
+
   const handleChange = (e) => setFormData({ ...formData, [e.target.name]: e.target.value })
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
-    if (editingId) {
-      setDoctors(doctors.map((d) => (d.id === editingId ? { ...formData, id: editingId } : d)))
-      setEditingId(null)
-    } else {
-      setDoctors([...doctors, { ...formData, id: Date.now() }])
+    try {
+      if (editingId) {
+        await updateDoctor(editingId, formData)
+        setEditingId(null)
+      } else {
+        await createDoctor(formData)
+      }
+      setFormData({ fullName: '', specialty: '', phone: '' })
+      loadDoctors()
+    } catch (err) {
+      setError(err.message)
     }
-    setFormData({ fullName: '', specialty: '', phone: '' })
   }
 
   const handleEdit = (doctor) => {
     setFormData({ fullName: doctor.fullName, specialty: doctor.specialty, phone: doctor.phone })
-    setEditingId(doctor.id)
+    setEditingId(doctor._id)
   }
 
-  const handleDelete = (id) => setDoctors(doctors.filter((d) => d.id !== id))
+  const handleDelete = async (id) => {
+    try {
+      await deleteDoctor(id)
+      loadDoctors()
+    } catch (err) {
+      setError(err.message)
+    }
+  }
+
+  if (loading) return <p>Loading doctors...</p>
 
   return (
     <div>
       <h1>Doctors</h1>
+      {error && <p style={{ color: 'red' }}>{error}</p>}
       <form onSubmit={handleSubmit} style={{ display: 'flex', gap: '8px', margin: '16px 0' }}>
         <input name="fullName" placeholder="Full Name" value={formData.fullName} onChange={handleChange} required />
         <input name="specialty" placeholder="Specialty" value={formData.specialty} onChange={handleChange} required />
@@ -47,13 +72,13 @@ function Doctors() {
             <tr><td colSpan="4">No doctors found.</td></tr>
           ) : (
             doctors.map((d) => (
-              <tr key={d.id}>
+              <tr key={d._id}>
                 <td>{d.fullName}</td>
                 <td>{d.specialty}</td>
                 <td>{d.phone}</td>
                 <td>
                   <button onClick={() => handleEdit(d)}>Edit</button>
-                  <button onClick={() => handleDelete(d.id)}>Delete</button>
+                  <button onClick={() => handleDelete(d._id)}>Delete</button>
                 </td>
               </tr>
             ))
