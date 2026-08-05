@@ -5,6 +5,7 @@ import cors from 'cors';
 import dotenv from 'dotenv';
 import dns from 'dns';
 import patientRoutes from './routes/patientRoutes.js';
+import doctorRoutes from './routes/doctorRoutes.js';
 
 dotenv.config();
 dns.setServers(['8.8.8.8', '8.8.4.4']);
@@ -14,6 +15,7 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 app.use('/api/patients', patientRoutes);
+app.use('/api/doctors', doctorRoutes);
 
 const PORT = process.env.PORT || 5000;
 
